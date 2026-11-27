@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>AIMLOCK FF VN</title>
+<style>
+:root{--red:#ff3038;--bg:#090909;--panel:#151515;--muted:#9b9b9b;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#421014 0,transparent 42%),var(--bg);color:#f7f7f7;font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding:22px 16px 40px}
+.wrap{max-width:520px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 24px}.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:var(--red)}.tag{font-size:10px;color:#ff9da1;border:1px solid #642126;padding:6px 9px;border-radius:20px;letter-spacing:1px}
+.hero{text-align:center;padding:25px 18px 23px;border:1px solid #3b2022;border-radius:22px;background:linear-gradient(145deg,#1c1112,#111);box-shadow:0 15px 45px #0008}.orb{width:94px;height:94px;border:2px solid var(--red);border-radius:50%;margin:0 auto 17px;display:grid;place-items:center;box-shadow:0 0 28px #ff303833,inset 0 0 20px #ff30381c}.cross{font-size:42px;color:var(--red);line-height:1}.hero h1{font-size:25px;letter-spacing:2px;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.status{display:inline-flex;align-items:center;gap:7px;margin-top:17px;font-size:11px;letter-spacing:1px;color:#aaa}.dot{width:7px;height:7px;border-radius:50%;background:#777}.dot.on{background:#36d77a;box-shadow:0 0 10px #36d77a}
+.card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.card h2{font-size:13px;letter-spacing:1.4px;margin:0 0 17px;color:#eee}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row+.row{margin-top:17px}.muted{font-size:12px;color:var(--muted)}.switch{position:relative;width:52px;height:29px;flex:none}.switch input{display:none}.track{position:absolute;inset:0;background:#393939;border-radius:20px;transition:.2s}.track:before{content:"";position:absolute;width:21px;height:21px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}.switch input:checked+.track{background:var(--red)}.switch input:checked+.track:before{transform:translateX(23px)}
+.rangehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.value{color:var(--red);font-weight:800;font-size:20px}input[type=range]{width:100%;accent-color:var(--red)}.scale{display:flex;justify-content:space-between;color:#777;font-size:10px;margin-top:6px}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.preset{background:#202020;border:1px solid #343434;color:#ddd;padding:12px 5px;border-radius:11px;font-weight:700;font-size:12px}.preset.active{border-color:var(--red);color:#ff777d;background:#321719}.select{width:100%;margin-top:10px;background:#202020;color:#eee;border:1px solid #363636;border-radius:10px;padding:12px;font-size:13px}.note{font-size:11px;color:#888;line-height:1.55;margin:15px 3px 0}.footer{text-align:center;color:#555;font-size:10px;margin:22px 0 0;letter-spacing:1px}
+
+.login-wrap{max-width:520px;margin:42px auto 0}.login-brand{text-align:center;margin:28px 0 44px}.login-brand .letters{color:#8bdce5;letter-spacing:10px;font-weight:800;font-size:18px;margin-bottom:12px}.login-brand h1{font-size:clamp(25px,7vw,38px);margin:0;color:#f4f6ff}.login-brand p{color:#aab4c8;margin:28px 0 0;font-size:14px}.login-card{background:#1a243a;border:1px solid #394966;border-radius:22px;padding:24px 20px}.login-card h2{font-size:25px;margin:0 0 28px}.login-card p{color:#aeb8ca;line-height:1.5}.key-input{width:100%;padding:17px 16px;border-radius:14px;border:1px solid #526481;background:#0d1527;color:#fff;font-size:16px;margin:12px 0}.key-btn{width:100%;padding:17px;border:0;border-radius:14px;background:#477fe0;color:#fff;font-weight:800;font-size:16px}.key-error{color:#ff8585!important;min-height:20px;font-size:13px}.contact-note{margin-top:18px;text-align:center;color:#aeb8ca}.hidden{display:none!important}.login-footer{text-align:center;color:#8996ad;margin:28px 0}
+.contact-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#202020;border:1px solid #383838;color:#f5f5f5;border-radius:12px;padding:14px 15px;margin-top:10px;font-weight:700}
+.contact-link small{display:block;color:#999;font-weight:400;margin-top:4px}
+.contact-detail{display:none;margin:8px 2px 14px;padding:13px;border:1px solid #383838;border-radius:12px;background:#101010}
+.contact-detail.show{display:block}.contact-name{font-weight:800;color:#ff777d;overflow-wrap:anywhere}
+.copy-contact{margin-top:10px;border:0;border-radius:9px;padding:9px 12px;background:#383838;color:#fff;font-weight:700}
+
+.login-contacts{display:grid;gap:10px;margin-top:18px}
+.contact-link{width:100%;padding:13px 14px;border:1px solid #465875;border-radius:12px;background:#263550;color:#f3f6ff;font-weight:750;font-size:14px;text-align:left}
+.contact-detail{padding:12px 14px;border-radius:10px;background:#0e1729;color:#dce6fa;font-size:14px}
+.contact-detail a{color:#8bdce5;margin-left:10px}
+.copy-contact{margin-left:10px;border:0;border-radius:8px;padding:6px 9px;background:#477fe0;color:white}
+
+</style></head>
+<body>
+<section id="loginScreen" class="login-wrap">
+ <div class="login-brand"><div class="letters">A I M L O C K</div><h1>ULTRALOCK V5</h1><p>FREE FIRE VN • AIM CONFIG</p></div>
+ <div class="login-card"><h2>🔐 NHẬP KEY</h2><p>Nhập key được cấp để xác thực và vào trang chức năng.</p>
+ <input id="keyInput" class="key-input" type="text" placeholder="Nhập key của bạn" autocomplete="off" autocapitalize="characters">
+ <button id="keySubmit" class="key-btn" type="button">XÁC THỰC KEY</button><p id="keyError" class="key-error" role="alert"></p>
+ <div class="contact-note">Chưa có key? Hãy liên hệ Admin để được cấp key.</div>
+ <div class="login-contacts">
+   <button type="button" class="contact-link" id="showTikTok">🎵 Liên hệ TikTok — nhấp vào đây!</button>
+   <div class="contact-detail hidden" id="tikTokDetail">@baoan_549 <button type="button" class="copy-contact" data-copy="@baoan_549">Sao chép</button> <a href="https://www.tiktok.com/@baoan_549" target="_blank" rel="noopener">Mở TikTok</a></div>
+   <button type="button" class="contact-link" id="showDiscord">🎮 Liên hệ Discord — nhấp vào đây!</button>
+   <div class="contact-detail hidden" id="discordDetail">@skibidi_727893 <button type="button" class="copy-contact" data-copy="@skibidi_727893">Sao chép</button></div>
+ </div>
+ </div><div class="login-footer">ULTRALOCK V5 • FREE FIRE VN</div>
+</section>
+<div id="appContent" class="hidden"><main class="wrap">
+<header class="top"><div class="brand">AIM<span>LOCK</span> VN</div><div class="tag">FREE FIRE • VIỆT NAM</div></header>
+<section class="hero"><div class="orb"><div class="cross">⌖</div></div><h1>AIM ASSIST PANEL</h1><p>Bảng cấu hình hỗ trợ thao tác và tham khảo độ nhạy<br>cho Free Fire phiên bản Việt Nam</p><div class="status"><i class="dot" id="dot"></i><span id="status">ĐANG TẮT</span></div></section>
+<section class="card"><div class="row"><div><h2 style="margin:0 0 5px">KÍCH HOẠT BẢNG CẤU HÌNH</h2><div class="muted">Bật/tắt các thiết lập trên trang</div></div><label class="switch"><input id="toggle" type="checkbox"><span class="track"></span></label></div></section>
+<section class="card"><h2>MỨC HỖ TRỢ THAO TÁC</h2><div class="rangehead"><span class="muted">Mức điều chỉnh</span><span class="value" id="val">20%</span></div><input id="range" type="range" min="0" max="100" value="20"><div class="scale"><span>Nhẹ</span><span>Vừa</span><span>Cao</span></div><div class="presets" style="margin-top:18px"><button class="preset active" data-v="15">NHẸ 15%</button><button class="preset" data-v="30">VỪA 30%</button><button class="preset" data-v="50">50%</button></div></section>
+<section class="card"><h2>THIẾT LẬP THAM KHẢO</h2><div class="row"><div><div style="font-size:13px">Chế độ chơi</div><div class="muted">Phiên bản máy chủ</div></div><div class="tag">FF VIỆT NAM</div></div><select class="select" id="style"><option>Kéo tâm nhẹ – tự nhiên</option><option>Ổn định tâm khi vuốt</option><option>Ưu tiên thao tác chậm</option></select><p class="note">Lưu ý: Đây là bảng giao diện cấu hình trên web. Các thanh chỉnh không thay đổi độ nhạy trong game, không khóa mục tiêu và không can thiệp vào Free Fire. Muốn thay đổi cảm giác ngắm, hãy chỉnh mục Độ nhạy và Điều khiển ngay trong cài đặt game.</p></section>
+<section class="card" id="contactCard"><h2>LIÊN HỆ</h2>
+<button class="contact-link" type="button" data-target="tiktokDetail"><span>🎵 LIÊN HỆ TIKTOK<small>Nhấp vào đây!</small></span><span>＋</span></button>
+<div class="contact-detail" id="tiktokDetail"><div class="muted">Tài khoản TikTok</div><div class="contact-name">@baoan_549</div><button class="copy-contact" type="button" data-copy="@baoan_549">SAO CHÉP TÊN</button> <a href="https://www.tiktok.com/@baoan_549" target="_blank" rel="noopener" style="color:#ff777d;font-size:12px">Mở TikTok</a></div>
+<button class="contact-link" type="button" data-target="discordDetail"><span>🎮 LIÊN HỆ DISCORD<small>Nhấp vào đây!</small></span><span>＋</span></button>
+<div class="contact-detail" id="discordDetail"><div class="muted">Tài khoản Discord</div><div class="contact-name">@skibidi_727893</div><button class="copy-contact" type="button" data-copy="@skibidi_727893">SAO CHÉP TÊN</button></div>
+</section>
+<div class="footer">AIMLOCK VN • WEB CONFIGURATION</div>
+</main></div>
+<script>
+// Key mẫu kiểm tra ở trình duyệt; không phải xác thực bảo mật phía máy chủ.
+const ACCESS_KEY="AIMLOCK-FFVN-8K2P-4M9X";
+const loginScreen=document.getElementById("loginScreen"),appContent=document.getElementById("appContent"),keyInput=document.getElementById("keyInput"),keyError=document.getElementById("keyError");
+function unlockWithKey(){if(keyInput.value.trim().toUpperCase()===ACCESS_KEY){sessionStorage.setItem("aimlock_ffvn_unlocked","1");loginScreen.classList.add("hidden");appContent.classList.remove("hidden");keyError.textContent="";}else{keyError.textContent="Key không đúng hoặc không hợp lệ.";}}
+document.getElementById("keySubmit").addEventListener("click",unlockWithKey);keyInput.addEventListener("keydown",e=>{if(e.key==="Enter")unlockWithKey();});
+if(sessionStorage.getItem("aimlock_ffvn_unlocked")==="1"){loginScreen.classList.add("hidden");appContent.classList.remove("hidden");}
+
+
+document.querySelectorAll('.contact-link').forEach(b=>b.addEventListener('click',()=>{const panel=document.getElementById(b.dataset.target);panel.classList.toggle('show');b.lastElementChild.textContent=panel.classList.contains('show')?'−':'＋';}));
+document.querySelectorAll('.copy-contact').forEach(b=>b.addEventListener('click',async()=>{const value=b.dataset.copy;try{await navigator.clipboard.writeText(value);b.textContent='ĐÃ SAO CHÉP';}catch(e){b.textContent=value;}}));
+
+const toggle=document.getElementById('toggle'),dot=document.getElementById('dot'),status=document.getElementById('status'),range=document.getElementById('range'),val=document.getElementById('val');
+toggle.addEventListener('change',()=>{dot.classList.toggle('on',toggle.checked);status.textContent=toggle.checked?'ĐÃ BẬT BẢNG CẤU HÌNH':'ĐANG TẮT'});
+range.addEventListener('input',()=>{val.textContent=range.value+'%';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.v)===Number(range.value)))});
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{range.value=b.dataset.v;val.textContent=b.dataset.v+'%';document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x===b))}));
+
+document.getElementById("showTikTok").addEventListener("click",()=>document.getElementById("tikTokDetail").classList.toggle("hidden"));
+document.getElementById("showDiscord").addEventListener("click",()=>document.getElementById("discordDetail").classList.toggle("hidden"));
+document.querySelectorAll(".copy-contact").forEach(btn=>btn.addEventListener("click",async()=>{
+  const value=btn.dataset.copy;
+  try{await navigator.clipboard.writeText(value);btn.textContent="Đã sao chép";}
+  catch(e){btn.textContent=value;}
+}));
+
+</script></body></html>
